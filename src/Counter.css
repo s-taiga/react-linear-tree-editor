@@ -1,0 +1,21 @@
+.counter-container {
+    border: 1px solid black;
+    border-radius: 8px;
+    padding: 16px;
+    display: inline-block;
+    text-align: center;
+}
+
+button {
+    margin-top: 8px;
+    padding: 8px 16px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
