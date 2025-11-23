@@ -1,0 +1,38 @@
+/* ValueInput Component Styles */
+
+.value-input {
+  min-width: 3ch;
+  padding: 2px 4px;
+  border: 1px solid var(--neutral-border, #ccc);
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: inherit;
+  background-color: var(--neutral-bg, #ffffff);
+  transition: background-color 0.2s ease;
+}
+
+.value-input:focus {
+  outline: 2px solid var(--focus-color, #007bff);
+  outline-offset: 1px;
+}
+
+.value-input--valid {
+  background-color: var(--success-bg, #d4edda);
+  border-color: var(--success-border, #28a745);
+}
+
+.value-input--invalid {
+  background-color: var(--error-bg, #f8d7da);
+  border-color: var(--error-border, #dc3545);
+}
+
+/* CSS Variables (can be overridden by parent components) */
+:root {
+  --neutral-bg: #ffffff;
+  --neutral-border: #ccc;
+  --success-bg: #d4edda;
+  --success-border: #28a745;
+  --error-bg: #f8d7da;
+  --error-border: #dc3545;
+  --focus-color: #007bff;
+}

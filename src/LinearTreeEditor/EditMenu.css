@@ -1,0 +1,43 @@
+/* EditMenu Component Styles */
+
+:root {
+  --menu-z-index: 1000;
+  --menu-bg: #ffffff;
+  --menu-border: #cccccc;
+  --menu-shadow: rgba(0, 0, 0, 0.15);
+  --menu-hover-bg: #f0f0f0;
+}
+
+.edit-menu {
+  position: absolute;
+  z-index: var(--menu-z-index);
+  background-color: var(--menu-bg);
+  border: 1px solid var(--menu-border);
+  border-radius: 4px;
+  box-shadow: 0 2px 8px var(--menu-shadow);
+  min-width: 120px;
+  padding: 4px 0;
+  margin-top: 4px;
+}
+
+.edit-menu__option {
+  display: block;
+  width: 100%;
+  padding: 8px 16px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: inherit;
+  transition: background-color 0.15s ease;
+}
+
+.edit-menu__option:hover {
+  background-color: var(--menu-hover-bg);
+}
+
+.edit-menu__option:focus {
+  outline: none;
+  background-color: var(--menu-hover-bg);
+}

@@ -1,0 +1,40 @@
+/* NodeCard Component Styles */
+
+:root {
+  --node-padding: 8px 12px;
+  --node-border-radius: 4px;
+  --node-gap: 8px;
+}
+
+.node-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: var(--node-padding);
+  border-radius: var(--node-border-radius);
+  border: 2px solid transparent;
+  cursor: pointer;
+  font-family: monospace;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.node-card:hover {
+  border-color: rgba(0, 0, 0, 0.3);
+}
+
+.node-card:focus {
+  outline: none;
+  border-color: rgba(0, 100, 255, 0.6);
+  box-shadow: 0 0 0 3px rgba(0, 100, 255, 0.2);
+}
+
+.node-card--selected {
+  border-color: rgba(0, 100, 255, 0.8);
+  box-shadow: 0 0 0 3px rgba(0, 100, 255, 0.3);
+}
+
+.node-card__text {
+  font-weight: 500;
+}

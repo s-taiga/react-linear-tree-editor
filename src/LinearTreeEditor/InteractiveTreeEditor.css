@@ -1,0 +1,36 @@
+/* CSS変数の定義 */
+:root {
+  --node-padding: 8px 12px;
+  --node-border-radius: 4px;
+  --node-gap: 8px;
+  --menu-z-index: 1000;
+  --success-bg: #d4edda;
+  --error-bg: #f8d7da;
+  --neutral-bg: #ffffff;
+}
+
+/* コンテナレイアウト */
+.interactive-tree-editor {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--node-gap);
+  padding: 16px;
+  position: relative;
+}
+
+/* レスポンシブデザイン: タブレット以下 */
+@media (max-width: 768px) {
+  .interactive-tree-editor {
+    padding: 12px;
+    gap: 6px;
+  }
+}
+
+/* レスポンシブデザイン: モバイル */
+@media (max-width: 480px) {
+  .interactive-tree-editor {
+    padding: 8px;
+    gap: 4px;
+  }
+}
