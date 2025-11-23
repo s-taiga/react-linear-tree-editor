@@ -68,8 +68,8 @@ describe('InteractiveTreeEditor - Task 4.1: State Initialization', () => {
   it('should handle undefined initial tree', () => {
     render(<InteractiveTreeEditor specs={testSpecs} />);
     
-    // 何も表示されないことを確認（treeがundefinedの場合）
-    expect(screen.queryByRole('button')).not.toBeInTheDocument();
+    // placeholderのみが表示されることを確認（treeがundefinedの場合）
+    expect(screen.queryByRole('button')).toBeInTheDocument();
   });
 });
 
@@ -132,7 +132,7 @@ describe('InteractiveTreeEditor - Task 4.2: Event Handlers', () => {
     
     // ノードカードをクリック
     const nodeCards = screen.getAllByRole('button');
-    await user.click(nodeCards[3]); // プレースホルダーをクリック（最後のカード）
+    await user.click(nodeCards[2]); // プレースホルダーをクリック（最後のカード）
     
     // 置換を選択
     await user.click(screen.getByRole('menuitem', { name: '置換' }));
@@ -342,8 +342,8 @@ describe('InteractiveTreeEditor - Task 5.1: Node Array Generation and Mapping', 
     // transformTreeToArray generates: number, 1, add, _
     const nodeCards = screen.getAllByRole('button');
     
-    // 4つのノードカードが生成されることを確認
-    expect(nodeCards.length).toBe(4);
+    // 3つのノードカードが生成されることを確認
+    expect(nodeCards.length).toBe(3);
   });
 
   it('should pass correct position property to each NodeCard', () => {
@@ -355,7 +355,6 @@ describe('InteractiveTreeEditor - Task 5.1: Node Array Generation and Mapping', 
     expect(nodeCards[0]).toHaveAttribute('aria-label');
     expect(nodeCards[1]).toHaveAttribute('aria-label');
     expect(nodeCards[2]).toHaveAttribute('aria-label');
-    expect(nodeCards[3]).toHaveAttribute('aria-label');
   });
 
   it('should render NodeCard with correct text from transformTreeToArray', () => {
@@ -672,7 +671,7 @@ describe('InteractiveTreeEditor - Task 5.3: Ref API', () => {
     expect(document.body.getAttribute('data-child-type')).toBe('placeholder');
   });
 
-  it('should return undefined when tree is not initialized', () => {
+  it('should return placeholder when tree is not initialized', () => {
     const TestComponent = () => {
       const ref = useRef<TreeEditorHandle>(null);
       return (
@@ -690,7 +689,7 @@ describe('InteractiveTreeEditor - Task 5.3: Ref API', () => {
     
     screen.getByText('Check Undefined').click();
     
-    expect(document.body.getAttribute('data-is-undefined')).toBe('true');
+    expect(document.body.getAttribute('data-child-type')).toBe('placeholder');
   });
 
   it('should update ref when tree changes', async () => {

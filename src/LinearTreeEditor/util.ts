@@ -468,6 +468,7 @@ export function updateNodeValue(
     tree,
     pos,
     (tree, _parent, _pos, newValue, specs) => {
+      console.log(`update: ${tree}, ${newValue}`);
       const currentNodeType = tree.type;
       const currentNodeName = tree.name;
       const spec = [...specs, placeholderSpec].find(
@@ -527,22 +528,23 @@ function generateColor(
 
   const [offset, max] = {
     normal: [0, 255],
-    dark: [0, 235],
-    pastel: [20, 255],
+    dark: [0, 130],
+    pastel: [170, 255],
   }[thema];
+  const range = max - offset;
 
   if (t < 1) {
-    return [max, offset + Math.round((max - offset) * t), offset];
+    return [max, offset + Math.round(range * t), offset];
   } else if (t < 2) {
-    return [offset + Math.round((max - offset) * (2 - t)), max, offset];
+    return [offset + Math.round(range * (2 - t)), max, offset];
   } else if (t < 3) {
-    return [offset, max, offset + Math.round((max - offset) * (t - 2))];
+    return [offset, max, offset + Math.round(range * (t - 2))];
   } else if (t < 4) {
-    return [offset, offset + Math.round((max - offset) * (4 - t)), max];
+    return [offset, offset + Math.round(range * (4 - t)), max];
   } else if (t < 5) {
-    return [offset + Math.round((max - offset) * (t - 4)), offset, max];
+    return [offset + Math.round(range * (t - 4)), offset, max];
   } else {
-    return [max, offset, offset + Math.round((max - offset) * (6 - t))];
+    return [max, offset, offset + Math.round(range * (6 - t))];
   }
 }
 
@@ -550,16 +552,16 @@ function _transformTreeToArray(
   tree: Tree,
   specs: TreeSpec[],
   thema: ColorTheme
-): [DispNodes, boolean] {
+): [DispNodes, [number, number, number] | null] {
   const childrenArrays = tree.children
     .map((child) => _transformTreeToArray(child, specs, thema))
-    .map(([_nodes, depth], i) => {
+    .map(([_nodes, color], i) => {
       const nodes = _nodes.map((n) => ({ ...n, pos: [i, ...n.pos] }));
-      return depth
+      return color
         ? [
-            { text: "(", color: nodes[0].color, pos: [i] },
+            { text: "(", color, pos: [i] },
             ...nodes,
-            { text: ")", color: nodes[0].color, pos: [i] },
+            { text: ")", color, pos: [i] },
           ]
         : nodes;
     });
@@ -568,21 +570,18 @@ function _transformTreeToArray(
   const specColor = specs[idx]?.color;
   const color =
     specColor ?? generateColor(idx === -1 ? specs.length : idx, thema);
-  if (tree.value !== undefined && tree.value !== null) {
-    nodeArr.push(`${tree.value}`);
-  }
   const node: DispNodes = nodeArr.map((text) => ({ text, color, pos: [] }));
 
   if (childrenArrays.length === 0) {
-    return [node, false];
+    return [node, null];
   } else if (childrenArrays.length === 2) {
     const [left, right] = childrenArrays;
 
     // 二項演算子
-    return [[...left, ...node, ...right], true];
+    return [[...left, ...node, ...right], color];
   } else {
     // 前置演算子
-    return [[...node, ...childrenArrays.flat()], true];
+    return [[...node, ...childrenArrays.flat()], color];
   }
 }
 

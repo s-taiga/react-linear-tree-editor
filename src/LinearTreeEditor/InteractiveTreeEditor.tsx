@@ -42,7 +42,12 @@ const initialMenuState: MenuState = {
 export const InteractiveTreeEditor = forwardRef<TreeEditorHandle, InteractiveTreeEditorProps>(
   ({ specs, initial, theme = 'normal', onTreeChange }, ref) => {
     // Task 4.1: ツリー状態とメニュー状態の初期化
-    const [tree, setTree] = useState<Tree | undefined>(initial);
+    const [tree, setTree] = useState<Tree | undefined>(initial ?? {
+        name: "placeholder",
+        type: "placeholder",
+        children: [],
+        value: null,
+    });
     const [menuState, setMenuState] = useState<MenuState>(initialMenuState);
 
     // Ref API の公開

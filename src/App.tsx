@@ -1,34 +1,47 @@
-import { useEffect, useRef } from "react";
-import { LinearTreeEditor, type TreeEditorHandle } from "./LinearTreeEditor";
+import { useRef } from "react";
+import { InteractiveTreeEditor, type TreeEditorHandle } from "./LinearTreeEditor/InteractiveTreeEditor";
+import z from "zod";
 
 function App() {
   const ref = useRef<TreeEditorHandle>(null);
-  useEffect(() => {
-    ref.current?.get();
-  }, []);
+
   return (
     <>
-      <LinearTreeEditor
+      <InteractiveTreeEditor
         specs={[
           {
-            type: "and",
+            type: "operator",
+            name: "かつ",
             children: 2,
           },
           {
-            type: "or",
+            type: "operator",
+            name: "または",
             children: 2,
           },
           {
-            type: "not",
+            type: "operator",
+            name: "ではない",
             children: 1,
           },
           {
-            type: "A",
+            type: "leaf",
+            name: "condition",
             children: 0,
+            value: z.number(),
           },
         ]}
+        theme="pastel"
         ref={ref}
       />
+      <button
+        onClick={() => {
+          const tree = ref.current?.get();
+          console.log(tree);
+        }}
+      >
+        Get Tree
+      </button>
     </>
   );
 }

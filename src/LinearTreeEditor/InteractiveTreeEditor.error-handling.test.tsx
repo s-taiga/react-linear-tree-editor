@@ -228,8 +228,8 @@ describe('InteractiveTreeEditor - Error Handling Tests (Task 8.5)', () => {
       // So we'll have: number (1 input), 1 (1 input), add (no input), number (1 input), 2 (1 input)
       const inputs = screen.getAllByRole('textbox');
       
-      // Should have 4 inputs (2 for each number literal: one for name node, one for value node)
-      expect(inputs.length).toBe(4);
+      // Should have 2 inputs
+      expect(inputs.length).toBe(2);
     });
 
     it('should handle value update attempt on non-value node gracefully', async () => {

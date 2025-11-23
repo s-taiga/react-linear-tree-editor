@@ -29,20 +29,22 @@ export const EditMenu: React.FC<EditMenuProps> = ({
   useEffect(() => {
     if (!isOpen) return;
 
-    const handleClickOutside = (event: MouseEvent) => {
-      if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
-        onClose();
-      }
+    const handleClickOutside = () => {
+      // mousedownイベントを使用することで、DOM変更前のターゲットをキャプチャ
+      // メニュー内のクリックはstopPropagation()で伝播を停止するため、
+      // ここに到達するのは常にメニュー外のクリック
+      onClose();
     };
 
     // 少し遅延させてメニュー開閉のクリックイベントと競合しないようにする
     const timeoutId = setTimeout(() => {
-      document.addEventListener('click', handleClickOutside);
+      // mousedownイベントを使用（click イベントより前に発火するため信頼性が高い）
+      document.addEventListener('mousedown', handleClickOutside);
     }, 0);
 
     return () => {
       clearTimeout(timeoutId);
-      document.removeEventListener('click', handleClickOutside);
+      document.removeEventListener('mousedown', handleClickOutside);
     };
   }, [isOpen, onClose]);
 
@@ -80,12 +82,25 @@ export const EditMenu: React.FC<EditMenuProps> = ({
     onSelect(spec);
   };
 
+  // メニュー内のクリックイベントの伝播を停止
+  const handleMenuClick = (event: React.MouseEvent) => {
+    event.stopPropagation();
+  };
+
+  const handleMenuMouseDown = (event: React.MouseEvent) => {
+    // mousedownイベントの伝播を停止することで、
+    // ドキュメントレベルのhandleClickOutsideが発火しない
+    event.stopPropagation();
+  };
+
   return (
     <div
       ref={menuRef}
       className="edit-menu"
       role="menu"
       aria-expanded="true"
+      onClick={handleMenuClick}
+      onMouseDown={handleMenuMouseDown}
     >
       {mode === null ? (
         // モード選択メニュー

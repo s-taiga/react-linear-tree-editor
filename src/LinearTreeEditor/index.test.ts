@@ -584,14 +584,11 @@ describe("transformTreeToArray", () => {
     expect(result).toEqual([
       { color: expect.any(Array), pos: [0], text: "(" },
       { color: expect.any(Array), pos: [0], text: "nodeB" },
-      { color: expect.any(Array), pos: [0], text: "Node B Value" },
       { color: expect.any(Array), pos: [0, 0], text: "leaf" },
-      { color: expect.any(Array), pos: [0, 0], text: "10" },
       { color: expect.any(Array), pos: [0], text: ")" },
       { color: expect.any(Array), pos: [], text: "nodeA" },
       { color: expect.any(Array), pos: [1], text: "(" },
       { color: expect.any(Array), pos: [1], text: "nodeB" },
-      { color: expect.any(Array), pos: [1], text: "Node B Value" },
       { color: expect.any(Array), pos: [1, 0], text: "_" },
       { color: expect.any(Array), pos: [1], text: ")" },
     ]);
@@ -767,10 +764,10 @@ describe("transformTreeToArray", () => {
 
     const result = transformTreeToArray(valueTree, valueSpecs);
 
-    // Verify values are correctly displayed
-    expect(result.some((node) => node.text === "hello")).toBe(true);
-    expect(result.some((node) => node.text === "123")).toBe(true);
-    expect(result.some((node) => node.text === "true")).toBe(true);
+    // Verify values are not displayed (they are displayed as nodes input)
+    expect(result.some((node) => node.text === "hello")).toBe(false);
+    expect(result.some((node) => node.text === "123")).toBe(false);
+    expect(result.some((node) => node.text === "true")).toBe(false);
 
     // Verify type names are also displayed
     expect(result.some((node) => node.text === "string")).toBe(true);

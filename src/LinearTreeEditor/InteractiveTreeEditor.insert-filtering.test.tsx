@@ -53,7 +53,7 @@ describe('InteractiveTreeEditor - Task 7.2: Insert Type Filtering', () => {
     render(<InteractiveTreeEditor specs={specs} initial={testTree} />);
 
     // numberノードをクリック
-    const numberNode = screen.getByRole('button', { name: /5/i });
+    const numberNode = screen.getByRole('button', { name: /number/i });
     await user.click(numberNode);
 
     // 挿入モードを選択
@@ -194,7 +194,7 @@ describe('InteractiveTreeEditor - Task 7.2: Insert Type Filtering', () => {
     render(<InteractiveTreeEditor specs={specs} initial={testTree} />);
 
     // numberノードをクリック
-    const numberNode = screen.getByRole('button', { name: /10/i });
+    const numberNode = screen.getByRole('button', { name: /number/i });
     await user.click(numberNode);
 
     // 挿入モードを選択
@@ -332,7 +332,7 @@ describe('InteractiveTreeEditor - Task 7.2: Insert Type Filtering', () => {
     );
 
     // numberノードをクリック
-    const numberNode = screen.getByRole('button', { name: /42/i });
+    const numberNode = screen.getByRole('button', { name: /number-container/i });
     await user.click(numberNode);
 
     // 挿入モードを選択
@@ -398,7 +398,7 @@ describe('InteractiveTreeEditor - Task 7.2: Insert Type Filtering', () => {
     render(<InteractiveTreeEditor specs={specs} initial={testTree} />);
 
     // numberノードをクリック
-    const numberNode = screen.getByRole('button', { name: /5/i });
+    const numberNode = screen.getByRole('button', { name: /number/i });
     await user.click(numberNode);
 
     // 挿入モードを選択
@@ -475,7 +475,7 @@ describe('InteractiveTreeEditor - Task 7.2: Insert Type Filtering', () => {
     render(<InteractiveTreeEditor specs={specs} initial={testTree} />);
 
     // labelノードをクリック
-    const labelNode = screen.getByRole('button', { name: /Hello/i });
+    const labelNode = screen.getByRole('button', { name: /title/i });
     await user.click(labelNode);
 
     // 挿入モードを選択
