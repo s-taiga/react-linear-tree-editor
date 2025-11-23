@@ -76,7 +76,7 @@ const placeholderSpec: TreeSpec = {
   name: "placeholder",
   children: 0,
   value: z.literal(null),
-  color: [30, 30, 30],
+  color: [200, 200, 200],
 };
 
 /**
@@ -565,10 +565,10 @@ function _transformTreeToArray(
         : nodes;
     });
   const nodeArr = [tree.type === "placeholder" ? "_" : tree.name];
-  const idx = specs.findIndex((s) => s.type === tree.type && s.name === tree.name);
-  const specColor = specs[idx]?.color;
+  const _specs = [...specs, placeholderSpec]
+  const idx = _specs.findIndex((s) => s.type === tree.type && s.name === tree.name);
   const color =
-    specColor ?? generateColor(idx === -1 ? specs.length : idx, thema);
+    _specs[idx]?.color ?? generateColor(idx === -1 ? _specs.length : idx, thema);
   const node: DispNodes = nodeArr.map((text) => ({ text, color, pos: [] }));
 
   if (childrenArrays.length === 0) {

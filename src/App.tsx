@@ -26,7 +26,7 @@ function App() {
           },
           {
             type: "leaf",
-            name: "condition",
+            name: "値",
             children: 0,
             value: z.number(),
           },
