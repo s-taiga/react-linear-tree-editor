@@ -62,16 +62,18 @@ export function ValueInput({ value, schema, onValueChange }: ValueInputProps) {
     .join(' ');
 
   return (
-    <input
-      type="text"
-      className={className}
-      value={inputValue}
-      onChange={handleChange}
-      style={{
-        minWidth: `${MIN_WIDTH_CH}ch`,
-        width: widthStyle,
-      }}
-      aria-invalid={validationState === 'invalid'}
-    />
+    <div data-interactive-input="true" className="value-input-wrapper">
+      <input
+        type="text"
+        className={className}
+        value={inputValue}
+        onChange={handleChange}
+        style={{
+          minWidth: `${MIN_WIDTH_CH}ch`,
+          width: widthStyle,
+        }}
+        aria-invalid={validationState === 'invalid'}
+      />
+    </div>
   );
 }

@@ -6,6 +6,8 @@
   --menu-border: #cccccc;
   --menu-shadow: rgba(0, 0, 0, 0.15);
   --menu-hover-bg: #f0f0f0;
+  --menu-back-bg: #f8f8f8;
+  --menu-back-border: #e0e0e0;
 }
 
 .edit-menu {
@@ -38,6 +40,32 @@
 }
 
 .edit-menu__option:focus {
+  outline: none;
+  background-color: var(--menu-hover-bg);
+}
+
+/* Back button styling - visually distinct from regular options */
+.edit-menu__back {
+  display: block;
+  width: 100%;
+  padding: 8px 16px;
+  background-color: var(--menu-back-bg);
+  border: none;
+  border-bottom: 1px solid var(--menu-back-border);
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: inherit;
+  font-weight: 500;
+  transition: background-color 0.15s ease;
+  margin-bottom: 4px;
+}
+
+.edit-menu__back:hover {
+  background-color: var(--menu-hover-bg);
+}
+
+.edit-menu__back:focus {
   outline: none;
   background-color: var(--menu-hover-bg);
 }

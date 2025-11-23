@@ -1,5 +1,10 @@
 /* ValueInput Component Styles */
 
+/* Task 3.1: ラッパー要素のスタイル（インライン表示） */
+.value-input-wrapper {
+  display: inline;
+}
+
 .value-input {
   min-width: 3ch;
   padding: 2px 4px;

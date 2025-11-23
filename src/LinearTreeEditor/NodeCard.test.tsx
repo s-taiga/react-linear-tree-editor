@@ -104,7 +104,35 @@ describe('NodeCard', () => {
       await user.click(card);
       
       expect(onClick).toHaveBeenCalledTimes(1);
-      expect(onClick).toHaveBeenCalledWith(position);
+      expect(onClick).toHaveBeenCalledWith(position, card);
+    });
+
+    it('クリック時にonClickコールバックにcardElement（HTMLElement）が渡される (Task 4.1)', async () => {
+      const onClick = vi.fn();
+      const position = [0, 2];
+      const user = userEvent.setup();
+      
+      render(
+        <NodeCard
+          text="clickable"
+          color={[50, 100, 150]}
+          position={position}
+          isSelected={false}
+          hasValue={false}
+          onClick={onClick}
+        />
+      );
+      
+      const card = screen.getByRole('button');
+      await user.click(card);
+      
+      expect(onClick).toHaveBeenCalledTimes(1);
+      expect(onClick).toHaveBeenCalledWith(position, expect.any(HTMLElement));
+      
+      // 第2引数がbutton要素自体であることを確認
+      const [, cardElement] = onClick.mock.calls[0];
+      expect(cardElement).toBe(card);
+      expect(cardElement.tagName).toBe('BUTTON');
     });
 
     it('role="button"とaria-labelが設定されている', () => {
@@ -145,7 +173,7 @@ describe('NodeCard', () => {
       card.focus();
       await user.keyboard('{Enter}');
       
-      expect(onClick).toHaveBeenCalledWith(position);
+      expect(onClick).toHaveBeenCalledWith(position, card);
     });
 
     it('Spaceキーでもクリックイベントが発火する', async () => {
@@ -168,7 +196,7 @@ describe('NodeCard', () => {
       card.focus();
       await user.keyboard(' ');
       
-      expect(onClick).toHaveBeenCalledWith(position);
+      expect(onClick).toHaveBeenCalledWith(position, card);
     });
   });
 
@@ -213,6 +241,66 @@ describe('NodeCard', () => {
       
       const input = screen.queryByRole('textbox');
       expect(input).not.toBeInTheDocument();
+    });
+
+    it('ValueInput内のクリックではonClickが呼び出されない (Task 4.2)', async () => {
+      const onClick = vi.fn();
+      const onValueChange = vi.fn();
+      const position = [0, 1];
+      const schema = z.string();
+      const user = userEvent.setup();
+      
+      render(
+        <NodeCard
+          text="editable-node"
+          color={[100, 100, 100]}
+          position={position}
+          isSelected={false}
+          hasValue={true}
+          value="test"
+          valueSchema={schema}
+          onClick={onClick}
+          onValueChange={onValueChange}
+        />
+      );
+      
+      const input = screen.getByRole('textbox');
+      
+      // ValueInput内をクリック
+      await user.click(input);
+      
+      // onClickは呼び出されない
+      expect(onClick).not.toHaveBeenCalled();
+    });
+
+    it('ValueInput以外の領域のクリックではonClickが呼び出される (Task 4.2)', async () => {
+      const onClick = vi.fn();
+      const onValueChange = vi.fn();
+      const position = [0, 1];
+      const schema = z.string();
+      const user = userEvent.setup();
+      
+      render(
+        <NodeCard
+          text="editable-node"
+          color={[100, 100, 100]}
+          position={position}
+          isSelected={false}
+          hasValue={true}
+          value="test"
+          valueSchema={schema}
+          onClick={onClick}
+          onValueChange={onValueChange}
+        />
+      );
+      
+      // テキスト部分をクリック（ValueInputではない）
+      const textElement = screen.getByText('editable-node');
+      await user.click(textElement);
+      
+      // onClickは呼び出される
+      expect(onClick).toHaveBeenCalledTimes(1);
+      expect(onClick).toHaveBeenCalledWith(position, expect.any(HTMLElement));
     });
 
     it('値変更時にonValueChangeがpositionとともに呼び出される', async () => {

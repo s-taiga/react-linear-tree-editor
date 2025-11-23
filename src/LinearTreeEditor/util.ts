@@ -76,6 +76,7 @@ const placeholderSpec: TreeSpec = {
   name: "placeholder",
   children: 0,
   value: z.literal(null),
+  color: [30, 30, 30],
 };
 
 /**
@@ -373,7 +374,6 @@ export function replaceNode(
         spec.children !== newType.children ||
         !isDefEqual(spec.value, newType.value)
       ) {
-        console.log("Replacing with new structure");
         const value =
           newType.value?.type === "literal"
             ? (newType.value as z.ZodLiteral<any>).value
@@ -385,7 +385,6 @@ export function replaceNode(
           children: replicatePlaceholder(newType.children),
         };
       } else {
-        console.log("Replacing type only");
         return { 
           ...tree, 
           type: newType.type,

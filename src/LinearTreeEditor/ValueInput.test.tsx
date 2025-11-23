@@ -260,4 +260,63 @@ describe('ValueInput', () => {
       expect(input).toHaveClass('value-input--invalid');
     });
   });
+
+  describe('data属性 (Task 3.1)', () => {
+    it('ラッパー要素にdata-interactive-input属性が付与されている', () => {
+      const schema = z.string();
+      const onValueChange = vi.fn();
+      
+      const { container } = render(
+        <ValueInput 
+          value="test" 
+          schema={schema} 
+          onValueChange={onValueChange} 
+        />
+      );
+      
+      // ラッパー要素（data属性を持つ要素）が存在する
+      const wrapper = container.querySelector('[data-interactive-input]');
+      expect(wrapper).toBeInTheDocument();
+      expect(wrapper).toHaveAttribute('data-interactive-input', 'true');
+    });
+
+    it('data属性を持つ要素がinput要素を含む', () => {
+      const schema = z.string();
+      const onValueChange = vi.fn();
+      
+      const { container } = render(
+        <ValueInput 
+          value="test" 
+          schema={schema} 
+          onValueChange={onValueChange} 
+        />
+      );
+      
+      const wrapper = container.querySelector('[data-interactive-input]');
+      const input = screen.getByRole('textbox');
+      
+      // ラッパーがinputを含んでいる
+      expect(wrapper).toContainElement(input);
+    });
+
+    it('既存の値入力機能が正常に動作する', async () => {
+      const schema = z.string();
+      const onValueChange = vi.fn();
+      const user = userEvent.setup();
+      
+      render(
+        <ValueInput 
+          value="" 
+          schema={schema} 
+          onValueChange={onValueChange} 
+        />
+      );
+      
+      const input = screen.getByRole('textbox');
+      await user.type(input, 'hello');
+      
+      // data属性追加後も既存機能が動作する
+      expect(onValueChange).toHaveBeenCalledWith('hello');
+    });
+  });
 });

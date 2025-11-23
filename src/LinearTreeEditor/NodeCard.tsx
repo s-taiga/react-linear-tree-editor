@@ -13,7 +13,7 @@ export interface NodeCardProps {
   hasValue: boolean;
   value?: unknown;
   valueSchema?: z.ZodType;
-  onClick: (pos: TreePos) => void;
+  onClick: (pos: TreePos, cardElement: HTMLElement) => void; // Task 4.1: cardElement追加
   onValueChange?: (pos: TreePos, value: unknown) => void;
 }
 
@@ -28,14 +28,25 @@ export const NodeCard = React.memo<NodeCardProps>(({
   onClick,
   onValueChange,
 }) => {
-  const handleClick = () => {
-    onClick(position);
+  // Task 4.2: クリックイベントハンドラ - ValueInput内のクリックをフィルタリング
+  const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
+    const target = e.target as HTMLElement;
+    
+    // ValueInput（data-interactive-input属性を持つ要素）またはその子要素からのクリックを除外
+    // closest()を使用することで、ValueInput内のネストした要素からのクリックも検出可能
+    if (target.closest('[data-interactive-input]')) {
+      return; // 早期リターン: onClickを呼び出さない
+    }
+    
+    // ValueInput以外の領域のクリック: onClickを呼び出す
+    onClick(position, e.currentTarget);
   };
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
+  // Task 4.2: キーボードイベントハンドラ - 常にonClickを呼び出す（フィルタリングなし）
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      onClick(position);
+      onClick(position, e.currentTarget);
     }
   };
 
@@ -58,6 +69,7 @@ export const NodeCard = React.memo<NodeCardProps>(({
       tabIndex={0}
       aria-label={`Node: ${text}`}
       type="button"
+      data-position={JSON.stringify(position)}
     >
       <span className="node-card__text">{text}</span>
       {hasValue && valueSchema && (

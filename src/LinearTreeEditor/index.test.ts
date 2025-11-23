@@ -24,8 +24,6 @@ import {
 import { expect, describe, it } from "vitest";
 import * as z from "zod";
 
-import {} from "./index"
-
 const specs: TreeSpec[] = [
   { type: "operator", name: "nodeA", children: 2 },
   { type: "operator", name: "nodeB", children: 1, value: z.string() },

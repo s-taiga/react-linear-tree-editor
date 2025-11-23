@@ -1,29 +1,42 @@
-import React, { useEffect, useRef } from 'react';
+import React, { forwardRef, useEffect } from 'react';
 import type { TreeSpec } from './util';
 import './EditMenu.css';
 
 export type TreePos = number[];
 export type MenuMode = 'replace' | 'insert' | 'delete';
 
+export interface MenuCoordinates {
+  top: number;
+  left: number;
+  placement: 'below' | 'above';
+}
+
 export interface EditMenuProps {
   isOpen: boolean;
   position: TreePos | null;
   mode: MenuMode | null;
   availableSpecs: TreeSpec[];
+  coordinates?: MenuCoordinates | null;
   onModeSelect: (mode: MenuMode) => void;
   onSelect: (spec: TreeSpec | null) => void;
   onClose: () => void;
+  onBackToMainMenu?: () => void;
 }
 
-export const EditMenu: React.FC<EditMenuProps> = ({
-  isOpen,
-  mode,
-  availableSpecs,
-  onModeSelect,
-  onSelect,
-  onClose,
-}) => {
-  const menuRef = useRef<HTMLDivElement>(null);
+export const EditMenu = forwardRef<HTMLDivElement, EditMenuProps>(
+  (
+    {
+      isOpen,
+      mode,
+      availableSpecs,
+      coordinates = null,
+      onModeSelect,
+      onSelect,
+      onClose,
+      onBackToMainMenu,
+    },
+    ref
+  ) => {
 
   // メニュー外クリック検出
   useEffect(() => {
@@ -93,12 +106,21 @@ export const EditMenu: React.FC<EditMenuProps> = ({
     event.stopPropagation();
   };
 
+  // 座標スタイルの計算（負の値は0にクランプ）
+  const dynamicStyle: React.CSSProperties | undefined = coordinates
+    ? {
+        top: `${Math.max(0, coordinates.top)}px`,
+        left: `${Math.max(0, coordinates.left)}px`,
+      }
+    : undefined;
+
   return (
     <div
-      ref={menuRef}
+      ref={ref}
       className="edit-menu"
       role="menu"
       aria-expanded="true"
+      style={dynamicStyle}
       onClick={handleMenuClick}
       onMouseDown={handleMenuMouseDown}
     >
@@ -130,6 +152,15 @@ export const EditMenu: React.FC<EditMenuProps> = ({
       ) : (
         // ノードタイプ選択メニュー
         <>
+          {onBackToMainMenu && (
+            <button
+              className="edit-menu__back"
+              onClick={onBackToMainMenu}
+              role="menuitem"
+            >
+              戻る
+            </button>
+          )}
           {availableSpecs.map((spec, index) => (
             <button
               key={`${spec.type}-${spec.name}-${index}`}
@@ -144,4 +175,6 @@ export const EditMenu: React.FC<EditMenuProps> = ({
       )}
     </div>
   );
-};
+});
+
+EditMenu.displayName = 'EditMenu';
