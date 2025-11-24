@@ -377,4 +377,237 @@ describe('NodeCard', () => {
       )).toBe(true);
     });
   });
+
+  describe('Boolean型ノード統合 (Task 7.1)', () => {
+    it('boolean型スキーマでトグルボタンが表示される', () => {
+      const onClick = vi.fn();
+      const onValueChange = vi.fn();
+      const schema = z.boolean();
+      
+      render(
+        <NodeCard
+          text="boolean-node"
+          color={[100, 200, 100]}
+          position={[0, 1]}
+          isSelected={false}
+          hasValue={true}
+          value={true}
+          valueSchema={schema}
+          onClick={onClick}
+          onValueChange={onValueChange}
+        />
+      );
+      
+      // トグルボタン（role="switch"）が表示される
+      const toggle = screen.getByRole('switch');
+      expect(toggle).toBeInTheDocument();
+      expect(toggle).toHaveTextContent('True');
+    });
+
+    it('boolean型の値変更がNodeCardを通じて伝播される', async () => {
+      const onClick = vi.fn();
+      const onValueChange = vi.fn();
+      const position = [0, 2];
+      const schema = z.boolean();
+      const user = userEvent.setup();
+      
+      render(
+        <NodeCard
+          text="boolean-node"
+          color={[100, 200, 100]}
+          position={position}
+          isSelected={false}
+          hasValue={true}
+          value={true}
+          valueSchema={schema}
+          onClick={onClick}
+          onValueChange={onValueChange}
+        />
+      );
+      
+      const toggle = screen.getByRole('switch');
+      
+      // トグルボタンをクリック
+      await user.click(toggle);
+      
+      // onValueChangeがpositionと新しい値（false）で呼ばれる
+      expect(onValueChange).toHaveBeenCalledTimes(1);
+      expect(onValueChange).toHaveBeenCalledWith(position, false);
+    });
+
+    it('boolean型トグルボタンのクリックでNodeCardのonClickは呼ばれない', async () => {
+      const onClick = vi.fn();
+      const onValueChange = vi.fn();
+      const schema = z.boolean();
+      const user = userEvent.setup();
+      
+      render(
+        <NodeCard
+          text="boolean-node"
+          color={[100, 200, 100]}
+          position={[0]}
+          isSelected={false}
+          hasValue={true}
+          value={false}
+          valueSchema={schema}
+          onClick={onClick}
+          onValueChange={onValueChange}
+        />
+      );
+      
+      const toggle = screen.getByRole('switch');
+      
+      // トグルボタンをクリック
+      await user.click(toggle);
+      
+      // NodeCardのonClickは呼ばれない（ValueInput内のクリックとして扱われる）
+      expect(onClick).not.toHaveBeenCalled();
+      
+      // 値変更のみ伝播される
+      expect(onValueChange).toHaveBeenCalledWith([0], true);
+    });
+
+    it('boolean型で初期値falseのトグルボタンが正しく表示される', () => {
+      const onClick = vi.fn();
+      const onValueChange = vi.fn();
+      const schema = z.boolean();
+      
+      render(
+        <NodeCard
+          text="boolean-false-node"
+          color={[200, 100, 100]}
+          position={[1]}
+          isSelected={false}
+          hasValue={true}
+          value={false}
+          valueSchema={schema}
+          onClick={onClick}
+          onValueChange={onValueChange}
+        />
+      );
+      
+      const toggle = screen.getByRole('switch');
+      expect(toggle).toHaveTextContent('False');
+      expect(toggle).toHaveAttribute('aria-checked', 'false');
+      expect(toggle).toHaveClass('boolean-toggle--false');
+    });
+  });
+
+  describe('日付型ノード統合 (Task 7.1)', () => {
+    it('date型スキーマで日付入力が表示される', () => {
+      const onClick = vi.fn();
+      const onValueChange = vi.fn();
+      const schema = z.date();
+      const testDate = new Date('2025-11-24');
+      
+      const { container } = render(
+        <NodeCard
+          text="date-node"
+          color={[100, 100, 200]}
+          position={[0, 1]}
+          isSelected={false}
+          hasValue={true}
+          value={testDate}
+          valueSchema={schema}
+          onClick={onClick}
+          onValueChange={onValueChange}
+        />
+      );
+      
+      // input type="date"が表示される
+      const dateInput = container.querySelector('input[type="date"]') as HTMLInputElement;
+      expect(dateInput).toBeInTheDocument();
+      expect(dateInput.value).toBe('2025-11-24');
+    });
+
+    it('date型の値変更がNodeCardを通じて伝播される', () => {
+      const onClick = vi.fn();
+      const onValueChange = vi.fn();
+      const position = [1, 2];
+      const schema = z.date();
+      const testDate = new Date('2025-11-24');
+      
+      const { container } = render(
+        <NodeCard
+          text="date-node"
+          color={[100, 100, 200]}
+          position={position}
+          isSelected={false}
+          hasValue={true}
+          value={testDate}
+          valueSchema={schema}
+          onClick={onClick}
+          onValueChange={onValueChange}
+        />
+      );
+      
+      const dateInput = container.querySelector('input[type="date"]') as HTMLInputElement;
+      
+      // 日付を変更
+      const changeEvent = new Event('change', { bubbles: true });
+      Object.defineProperty(dateInput, 'value', { value: '2025-12-25', writable: true });
+      dateInput.dispatchEvent(changeEvent);
+      
+      // onValueChangeがpositionと新しいDateオブジェクトで呼ばれる
+      expect(onValueChange).toHaveBeenCalledTimes(1);
+      const [calledPosition, calledValue] = onValueChange.mock.calls[0];
+      expect(calledPosition).toEqual(position);
+      expect(calledValue).toBeInstanceOf(Date);
+      expect((calledValue as Date).toISOString().split('T')[0]).toBe('2025-12-25');
+    });
+
+    it('date型入力のクリックでNodeCardのonClickは呼ばれない', async () => {
+      const onClick = vi.fn();
+      const onValueChange = vi.fn();
+      const schema = z.date();
+      const testDate = new Date('2025-11-24');
+      const user = userEvent.setup();
+      
+      const { container } = render(
+        <NodeCard
+          text="date-node"
+          color={[100, 100, 200]}
+          position={[0]}
+          isSelected={false}
+          hasValue={true}
+          value={testDate}
+          valueSchema={schema}
+          onClick={onClick}
+          onValueChange={onValueChange}
+        />
+      );
+      
+      const dateInput = container.querySelector('input[type="date"]') as HTMLInputElement;
+      
+      // 日付入力をクリック
+      await user.click(dateInput);
+      
+      // NodeCardのonClickは呼ばれない（ValueInput内のクリックとして扱われる）
+      expect(onClick).not.toHaveBeenCalled();
+    });
+
+    it('date型でoptional値（undefined）が正しく処理される', () => {
+      const onClick = vi.fn();
+      const onValueChange = vi.fn();
+      const schema = z.date().optional();
+      
+      const { container } = render(
+        <NodeCard
+          text="optional-date-node"
+          color={[150, 150, 200]}
+          position={[0]}
+          isSelected={false}
+          hasValue={true}
+          value={undefined}
+          valueSchema={schema}
+          onClick={onClick}
+          onValueChange={onValueChange}
+        />
+      );
+      
+      const dateInput = container.querySelector('input[type="date"]') as HTMLInputElement;
+      expect(dateInput).toBeInTheDocument();
+      expect(dateInput.value).toBe(''); // undefinedは空文字列として表示
+    });
+  });
 });

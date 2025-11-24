@@ -41,3 +41,46 @@
   --error-border: #dc3545;
   --focus-color: #007bff;
 }
+
+/* Boolean型トグルボタンのスタイル (Task 3.3) */
+.boolean-toggle {
+  display: inline-block;
+  width: 60px;
+  height: 24px;
+  border: 1px solid var(--neutral-border, #ccc);
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  color: #ffffff;
+  text-align: center;
+  line-height: 22px;
+  vertical-align: middle;
+}
+
+.boolean-toggle--true {
+  background-color: var(--success-bg, #d4edda);
+  border-color: var(--success-border, #28a745);
+  color: #155724;
+}
+
+.boolean-toggle--false {
+  background-color: var(--error-bg, #f8d7da);
+  border-color: var(--error-border, #dc3545);
+  color: #721c24;
+}
+
+.boolean-toggle:hover {
+  opacity: 0.9;
+}
+
+.boolean-toggle:focus {
+  outline: 2px solid var(--focus-color, #007bff);
+  outline-offset: 2px;
+}
+
+/* 日付型入力のスタイル (Task 4.3) */
+.date-input {
+  width: 150px !important; /* 固定幅150px、動的幅調整なし */
+}

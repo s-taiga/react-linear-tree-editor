@@ -42,7 +42,7 @@ export type TreeSpec = {
   type: string;
   name: string;
   children: number;
-  value?: z.ZodLiteral | z.ZodString | z.ZodNumber;
+  value?: z.ZodLiteral | z.ZodString | z.ZodNumber | z.ZodBoolean | z.ZodDate;
   color?: [number, number, number];
   /**
    * 子ノードとして許可されるtype/nameのリスト。

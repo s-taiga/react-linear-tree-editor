@@ -256,8 +256,8 @@ describe('InteractiveTreeEditor - Task 8.1: メニュー位置連携テスト', 
     
     render(<InteractiveTreeEditor specs={testSpecs} initial={treeWithValue} />);
     
-    // 値入力欄を取得
-    const inputs = screen.getAllByRole('textbox');
+    // 値入力欄を取得（number型はspinbutton）
+    const inputs = screen.getAllByRole('spinbutton');
     expect(inputs.length).toBeGreaterThan(0);
     
     // 値入力欄をクリック

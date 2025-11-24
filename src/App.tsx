@@ -26,9 +26,27 @@ function App() {
           },
           {
             type: "leaf",
-            name: "値",
+            name: "文字列",
+            children: 0,
+            value: z.string(),
+          },
+          {
+            type: "leaf",
+            name: "数値",
             children: 0,
             value: z.number(),
+          },
+          {
+            type: "leaf",
+            name: "日付",
+            children: 0,
+            value: z.date(),
+          },
+          {
+            type: "leaf",
+            name: "真偽値",
+            children: 0,
+            value: z.boolean(),
           },
         ]}
         theme="pastel"

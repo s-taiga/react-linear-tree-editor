@@ -139,8 +139,8 @@ describe('InteractiveTreeEditor - Responsive Tests (Task 8.6)', () => {
     it('should display value inputs correctly on PC viewport', () => {
       render(<InteractiveTreeEditor specs={testSpecs} initial={testTree} />);
 
-      // Value inputs should be present for number literals
-      const inputs = screen.getAllByRole('textbox');
+      // Value inputs should be present for number literals (number型はspinbutton)
+      const inputs = screen.getAllByRole('spinbutton');
       expect(inputs.length).toBeGreaterThan(0);
 
       // Each input should be visible
@@ -199,14 +199,14 @@ describe('InteractiveTreeEditor - Responsive Tests (Task 8.6)', () => {
         const user = userEvent.setup();
         render(<InteractiveTreeEditor specs={testSpecs} initial={testTree} />);
 
-        const inputs = screen.getAllByRole('textbox');
+        const inputs = screen.getAllByRole('spinbutton'); // number型はspinbutton
         const firstInput = inputs[0];
 
         await user.clear(firstInput);
         await user.type(firstInput, '99');
 
-        // Input should accept the value
-        expect(firstInput).toHaveValue('99');
+        // Input should accept the value (number型は数値として保持)
+        expect(firstInput).toHaveValue(99);
       });
     });
 

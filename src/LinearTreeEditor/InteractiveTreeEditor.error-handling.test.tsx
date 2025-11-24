@@ -225,11 +225,11 @@ describe('InteractiveTreeEditor - Error Handling Tests (Task 8.5)', () => {
       
       // The operator node (add) should not have a value input
       // transformTreeToArray creates nodes for both the type name and value
-      // So we'll have: number (1 input), 1 (1 input), add (no input), number (1 input), 2 (1 input)
-      const inputs = screen.getAllByRole('textbox');
+      // Number型はspinbutton、String型はtextboxのroleを持つ
+      const numberInputs = screen.getAllByRole('spinbutton'); // number型のValueInput
       
-      // Should have 2 inputs
-      expect(inputs.length).toBe(2);
+      // Should have 2 inputs (for the two number literals)
+      expect(numberInputs.length).toBe(2);
     });
 
     it('should handle value update attempt on non-value node gracefully', async () => {
